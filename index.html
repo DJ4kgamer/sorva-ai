@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SORVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#f4f7ff;font-family:Arial,sans-serif;height:100vh;display:flex}
+.sidebar{width:255px;background:#0d111b;border-right:1px solid #202a3d;padding:22px;display:flex;flex-direction:column}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px;margin-bottom:35px}
+.logo span{color:#398cff}
+.new{background:#1265d8;border:0;color:white;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
+.nav{margin-top:25px;color:#9ba9c1;font-size:14px;line-height:3}
+.nav div{cursor:pointer}
+.nav div:hover{color:white}
+.profile{margin-top:auto;color:#aab6ca;font-size:13px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{height:68px;border-bottom:1px solid #202a3d;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+header span{color:#9caec9;font-size:13px}
+header button{background:#111b2c;color:white;border:1px solid #263957;padding:9px 15px;border-radius:9px}
+.content{flex:1;display:flex;flex-direction:column;align-items:center;padding:35px 18px 20px;overflow:auto}
+.welcome{text-align:center;margin:auto 0 25px}
+.welcome h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+.welcome h1 span{color:#398cff}
+.welcome p{color:#9ba9c1}
+.messages{width:min(760px,100%);display:flex;flex-direction:column;gap:15px}
+.message{padding:15px 18px;border-radius:14px;line-height:1.6;max-width:85%;white-space:pre-wrap}
+.user{background:#153765;border:1px solid #24599b;align-self:flex-end}
+.bot{background:#111927;border:1px solid #24334a;align-self:flex-start}
+.composer{width:min(760px,100%);margin-top:25px;background:#101827;border:1px solid #2a3d5b;border-radius:16px;padding:12px;display:flex;gap:10px}
+textarea{flex:1;resize:none;background:transparent;border:0;outline:0;color:white;font:15px Arial;padding:10px;min-height:44px}
+textarea::placeholder{color:#8190a8}
+.send{background:#287cf0;color:white;border:0;border-radius:11px;padding:0 20px;font-weight:bold;cursor:pointer}
+.note{font-size:11px;color:#71809a;margin:12px 0}
+@media(max-width:650px){.sidebar{width:68px;padding:15px 9px}.logo{font-size:15px;letter-spacing:0}.logo span{display:none}.new{font-size:0}.new:after{content:"+";font-size:20px}.nav{font-size:11px}.nav div{overflow:hidden;white-space:nowrap}.profile{font-size:10px}header{padding:0 13px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">SORVA<span> AI</span></div>
+  <button class="new" onclick="newChat()">+ New chat</button>
+  <div class="nav">
+    <div onclick="newChat()">✦ &nbsp; New conversation</div>
+    <div onclick="showFeature('Image generation')">▧ &nbsp; Create images</div>
+    <div onclick="showFeature('Voice assistant')">♫ &nbsp; Voice assistant</div>
+    <div onclick="showFeature('Coding studio')">⌘ &nbsp; Coding studio</div>
+    <div onclick="showFeature('Your library')">▤ &nbsp; Your library</div>
+  </div>
+  <div class="profile">SORVA AI<br>Personal workspace</div>
+</aside>
+<main>
+<header>
+  <strong>AI Assistant</strong>
+  <span>PREVIEW EDITION</span>
+</header>
+<section class="content" id="content">
+  <div class="welcome" id="welcome">
+    <h1>Meet <span>SORVA AI</span></h1>
+    <p>Your ideas. Your creativity. One AI workspace.</p>
+  </div>
+  <div class="messages" id="messages"></div>
+  <div class="composer">
+    <textarea id="prompt" placeholder="Message SORVA AI..." rows="2"></textarea>
+    <button class="send" onclick="sendMessage()">Send ➜</button>
+  </div>
+  <div class="note">SORVA AI Preview · Connect an AI service to enable live AI responses.</div>
+</section>
+</main>
+<script>
+const messages=document.getElementById("messages");
+const promptBox=document.getElementById("prompt");
+function addMessage(text,type){
+  const el=document.createElement("div");
+  el.className="message "+type;
+  el.textContent=text;
+  messages.appendChild(el);
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("content").scrollTop=document.getElementById("content").scrollHeight;
+}
+function sendMessage(){
+  const text=promptBox.value.trim();
+  if(!text)return;
+  addMessage(text,"user");
+  promptBox.value="";
+  setTimeout(()=>addMessage("Welcome to SORVA AI! Your website is working. Live AI responses will be connected in the next setup step.","bot"),400);
+}
+function newChat(){
+  messages.innerHTML="";
+  document.getElementById("welcome").style.display="block";
+}
+function showFeature(name){
+  addMessage(name+" is part of the SORVA AI workspace. We'll connect this feature as we build the platform.","bot");
+}
+promptBox.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}
+});
+</script>
+</body>
+</html>
